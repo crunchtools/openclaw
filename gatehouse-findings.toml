@@ -5,3 +5,11 @@ file = ".github/workflows/container.yml"
 evidence = "COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}\nCOSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}"
 status = "not-a-bug"
 reason = "container-release.yml's promote job declares environment: cosign-signing when sign is true, so secrets passed by name resolve from that environment; mcp-nagios#101 signs and verifies with this exact wiring."
+
+[[findings]]
+agent = "constitution"
+category = "constitution"
+file = "Containerfile"
+evidence = "npm install cross-spawn@7.1.2 --legacy-peer-deps"
+status = "not-a-bug"
+reason = "Exact-version CVE override in the same in-package pattern as the dozen pins beside it; OpenClaw is installed from the npm registry with no repo lockfile to record it in, so moving the build to a lockfile is a separate change."

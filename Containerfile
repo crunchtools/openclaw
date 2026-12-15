@@ -41,6 +41,7 @@ WORKDIR /build
 # 2026-10-31: @modelcontextprotocol/sdk 1.32.0 (CVE-2026-111767/111768), undici
 # 8.12.2 (CVE-2026-109869), body-parser 2.4.0 (CVE-2026-111181), zod 4.6.6
 # (CVE-2023-54404; OpenClaw itself depends on zod 4.x, the hoisted 3.25 was stray).
+# 2026-12-15: cross-spawn 7.1.2 (GHSA-ghv9-86vm-4v8m); OpenClaw pins 7.0.6 exactly.
 RUN npm install --global --prefix /build/install openclaw@2026.6.8 && \
     cd /build/install/lib/node_modules/openclaw && \
     npm install @hono/node-server@1.19.10 --save --legacy-peer-deps && \
@@ -56,6 +57,7 @@ RUN npm install --global --prefix /build/install openclaw@2026.6.8 && \
     npm install body-parser@2.4.0 --legacy-peer-deps && \
     npm install zod@4.6.6 --legacy-peer-deps && \
     npm install proxy-addr@2.0.8 --legacy-peer-deps && \
+    npm install cross-spawn@7.1.2 --legacy-peer-deps && \
     rm -rf node_modules/oxfmt node_modules/tinypool && \
     find node_modules -mindepth 3 -path "*/@hono/node-server" -type d -exec rm -rf {} + && \
     cd node_modules/@openclaw/fs-safe && \
