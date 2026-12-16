@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-16
+
 ### Changed
 
 - ci.yml's `gate` job gains `id-token: write`, so sdlc's scott-rules check can ask the Ashigaru Desk whether Scott approved a fenced rule change (a2271).
@@ -14,6 +16,10 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 
 - `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
+
+### Security
+
+- Upgrade cross-spawn to 7.1.2 to fix a critical command-injection advisory (GHSA-ghv9-86vm-4v8m) flagged by the image scan.
 
 ## [1.2.0] - 2026-11-24
 
